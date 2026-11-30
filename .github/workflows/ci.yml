@@ -9,9 +9,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - run: uv run --locked ruff check
       - run: uv run --locked ruff format --check
+      - run: uv run --locked pytest
       # Compiles the infrastructure without deploying it (the runner image ships the Azure CLI).
       - run: az bicep build --file infra/main.bicep --stdout > /dev/null

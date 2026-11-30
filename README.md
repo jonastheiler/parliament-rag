@@ -2,9 +2,22 @@
 
 Ask questions about Swiss Parliament Motionen and Postulate, and get answers that cite their sources. Retrieval runs on Azure AI Search, generation on Azure OpenAI, all in the Switzerland North region. The texts come from the open [ws.parlament.ch](https://ws.parlament.ch/odata.svc) API.
 
-Status: M0 (Azure setup). Not an official publication of the Swiss Parliament.
+Status: M1 (data, chunks, eval set). Not an official publication of the Swiss Parliament.
 
-## Setup
+## Data
+
+The parliament's API needs a key, set as `PARL_API_KEY`.
+
+```sh
+uv run python -m parliament_rag.data    # ~5 min: 5,863 Motionen and Postulate since 2020
+uv run python -m parliament_rag.chunk   # 22.5k chunks
+```
+
+Each business has three sections: the submitted text, the reasons, and the Federal Council's answer. A chunk never mixes sections. Long sections are split at paragraph breaks, and every chunk starts with the business number, title and section, so it makes sense on its own.
+
+`eval/questions.jsonl` holds 44 hand-written questions with the business numbers that answer them. They are worded differently from the titles, so keyword search can't win by simply matching words. Four have no answer in the corpus, to test whether the system admits it doesn't know.
+
+## Azure setup
 
 Needs [uv](https://docs.astral.sh/uv/) and the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
 
