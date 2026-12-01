@@ -3,7 +3,7 @@
     python -m parliament_rag.chunk
 
 Writes data/chunks.parquet. A chunk never mixes sections, so a retrieved chunk is either
-what parliament asked for, why, or what the Federal Council answered.
+what parliament asked for or what the Federal Council answered.
 """
 
 import re
@@ -15,9 +15,10 @@ from parliament_rag import data
 
 CHUNKS_PATH = Path("data/chunks.parquet")
 
+# The submitter's reasons (Begründung) are left out to fit the free search tier: they argue
+# for the request, while the text says what is asked and the answer what the government thinks.
 SECTIONS = {
     "text": "Eingereichter Text",
-    "reason": "Begründung",
     "answer": "Stellungnahme des Bundesrates",
 }
 # About 500 tokens of German: most sections fit in one chunk, long answers split in 2-3.

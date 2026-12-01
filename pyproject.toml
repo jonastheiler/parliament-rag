@@ -5,6 +5,10 @@ description = "RAG over Swiss Parliament Motionen and Postulate on Azure AI Sear
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "azure-identity>=1.27.0",
+    "azure-search-documents>=12.1.0",
+    "numpy>=2.5.5",
+    "openai>=3.60.0",
     "pandas>=2.2",
     "pyarrow>=17",
     "requests>=2.32",

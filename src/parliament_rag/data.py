@@ -23,7 +23,8 @@ PAGE = 1000  # the service returns at most 1000 rows per request
 TYPES = {"MOTION": "Motion", "POSTULAT": "Postulat"}
 FIELDS = "id,number,type,submission,title,texts,response,authors,currentStatus"
 # Recent years only: the free Azure AI Search tier holds 50 MB, text and vectors together.
-SINCE = "2020-01-01"
+# 2020-26 with all sections made a 77 MB index before any vectors.
+SINCE = "2023-01-01"
 # Each business has a public page on parlament.ch, which the answers cite.
 URL = "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId={}"
 
